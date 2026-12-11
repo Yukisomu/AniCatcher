@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #f6f7f9;
+  --bg-sidebar: #eff1f5;
+  --bg-card: #ffffff;
+  --bg-elevated: #f1f3f7;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --text-primary: #111827;
+  --text-secondary: #52525b;
+  --btn-primary-bg: #111827;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: #27272a;
+}
+
+html.dark {
+  --bg-app: #0d0e11;
+  --bg-sidebar: #111216;
+  --bg-card: #14161a;
+  --bg-elevated: #1a1c22;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --btn-primary-bg: #f4f4f5;
+  --btn-primary-fg: #0d0e11;
+  --btn-primary-hover: #e4e4e7;
+}
+
+@layer base {
+  body {
+    font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(128, 128, 128, 0.42);
+  }
+}
+
+.surface-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg) !important;
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover);
+}
+
+.field-input {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.field-select {
+  background-color: #16181d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
+}
+
+.field-select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Light theme overrides */
+html.light .bg-\[\#0D0E11\] { background-color: #f6f7f9 !important; }
+html.light .bg-\[\#111216\] { background-color: #eff1f5 !important; }
+html.light .bg-\[\#14161A\] { background-color: #ffffff !important; }
+html.light .bg-\[\#16181D\],
+html.light .bg-\[\#1A1C22\],
+html.light .bg-\[\#1C1F26\] { background-color: #f1f3f7 !important; }
+html.light .hover\:bg-\[\#22252D\]:hover,
+html.light .hover\:bg-\[\#23262E\]:hover { background-color: #e5e7eb !important; }
+
+html.light .field-input,
+html.light .field-select {
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #111827;
+}
+
+html.light .field-input:focus,
+html.light .field-select:focus {
+  border-color: rgba(15, 23, 42, 0.45);
+}
+
+html.light .bg-white\/\[0\.02\],
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.05\],
+html.light .bg-white\/\[0\.06\],
+html.light .bg-white\/\[0\.07\],
+html.light .bg-white\/\[0\.08\],
+html.light .bg-white\/\[0\.09\],
+html.light .bg-white\/\[0\.1\] { background-color: rgba(15, 23, 42, 0.05) !important; }
+
+html.light .hover\:bg-white\/\[0\.04\]:hover,
+html.light .hover\:bg-white\/\[0\.05\]:hover,
+html.light .hover\:bg-white\/\[0\.07\]:hover,
+html.light .hover\:bg-white\/\[0\.08\]:hover,
+html.light .hover\:bg-white\/\[0\.1\]:hover,
+html.light .hover\:bg-white\/\[0\.12\]:hover,
+html.light .hover\:bg-white\/\[0\.14\]:hover,
+html.light .hover\:bg-white\/15:hover { background-color: rgba(15, 23, 42, 0.09) !important; }
+
+html.light .border-white\/\[0\.06\],
+html.light .border-white\/\[0\.07\],
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.09\],
+html.light .border-white\/\[0\.1\],
+html.light .border-white\/\[0\.12\] { border-color: rgba(15, 23, 42, 0.1) !important; }
+html.light .border-white\/35,
+html.light .border-white\/40 { border-color: rgba(15, 23, 42, 0.45) !important; }
+
+html.light .text-white,
+html.light .text-zinc-100 { color: #111827 !important; }
+html.light .text-zinc-200 { color: #27272a !important; }
+html.light .text-zinc-300 { color: #3f3f46 !important; }
+html.light .text-zinc-400 { color: #52525b !important; }
+html.light .text-zinc-500 { color: #71717a !important; }
+html.light .text-sky-300 { color: #0284c7 !important; }
+html.light .text-emerald-300,
+html.light .text-emerald-400 { color: #059669 !important; }
+html.light .text-amber-300 { color: #d97706 !important; }
+html.light .text-rose-300,
+html.light .text-rose-400 { color: #dc2626 !important; }
+
+html.light .bg-zinc-100 { background-color: #18181b !important; }
+html.light .btn-primary,
+html.light .btn-primary *,
+html.light .poster-badge { color: #ffffff !important; }
+html.light .poster-title { color: #ffffff !important; }
+html.light select option { background-color: #ffffff; color: #111827; }

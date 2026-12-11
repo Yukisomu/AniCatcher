@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>安装 AniCatcher</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    background: #0D0E11;
+    color: #F4F4F5;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  .header {
+    padding: 26px 28px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #111216;
+  }
+  .logo {
+    width: 44px; height: 44px; border-radius: 11px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .header h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.2px; color: #FFFFFF; }
+  .header p { font-size: 12px; color: #A1A1AA; margin-top: 3px; }
+
+  .content {
+    flex: 1;
+    padding: 24px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .label { font-size: 12px; color: #A1A1AA; margin-bottom: 8px; }
+  .dir-row { display: flex; gap: 8px; }
+  .dir-row input {
+    flex: 1;
+    background: #14161A;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 9px;
+    padding: 10px 12px;
+    color: #F4F4F5;
+    font-size: 13px;
+    outline: none;
+  }
+  .dir-row input:focus { border-color: rgba(255,255,255,0.35); }
+  .btn-ghost {
+    background: #1A1C22;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #E4E4E7;
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { background: #23262E; }
+
+  .checks {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .checks label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12.5px; color: #E4E4E7; cursor: pointer;
+    background: #14161A;
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 10px 12px; border-radius: 9px;
+  }
+  .checks input { accent-color: #E4E4E7; width: 14px; height: 14px; }
+
+  .note {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: #71717A;
+    line-height: 1.5;
+  }
+
+  .progress-box { display: none; margin-top: 24px; }
+  .bar-bg {
+    height: 6px; border-radius: 99px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; width: 0%;
+    background: #F4F4F5;
+    transition: width 0.3s ease;
+  }
+  .prog-text { font-size: 12.5px; color: #D4D4D8; margin-top: 10px; }
+
+  .footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .ver { font-size: 11.5px; color: #71717A; }
+  .btn-primary {
+    background: #F4F4F5;
+    border: none;
+    color: #0D0E11;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 24px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #E4E4E7; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  @media (prefers-color-scheme: light) {
+    body { background: #F6F7F9; color: #111827; }
+    .header { background: #FFFFFF; border-bottom-color: rgba(15,23,42,0.08); }
+    .header h1 { color: #111827; }
+    .header p, .label, .ver, .note { color: #52525B; }
+    .dir-row input, .checks label { background: #FFFFFF; border-color: rgba(15,23,42,0.12); color: #111827; }
+    .btn-ghost { background: #FFFFFF; border-color: rgba(15,23,42,0.14); color: #111827; }
+    .btn-ghost:hover { background: #F1F3F7; }
+    .bar-bg { background: rgba(15,23,42,0.1); }
+    .bar-fill { background: #111827; }
+    .prog-text { color: #27272A; }
+    .footer { border-top-color: rgba(15,23,42,0.08); }
+    .btn-primary { background: #111827; color: #FFFFFF; }
+    .btn-primary:hover { background: #27272A; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <img class="logo" src="/logo.png" alt="Logo" />
+    <div>
+      <h1>AniCatcher</h1>
+      <p>本地番剧订阅与自动归档工具</p>
+    </div>
+  </div>
+
+  <div class="content">
+    <div id="setupForm">
+      <div class="label">安装目录（默认位于用户目录，无需管理员权限）</div>
+      <div class="dir-row">
+        <input id="installDir" type="text" />
+        <button class="btn-ghost" onclick="pickDir()">浏览...</button>
+      </div>
+
+      <div class="checks">
+        <label><input id="desktopShortcut" type="checkbox" checked /> 创建桌面快捷方式</label>
+        <label><input id="startMenuShortcut" type="checkbox" checked /> 添加到开始菜单</label>
+        <label><input id="launchAfter" type="checkbox" checked /> 安装完成后立即启动</label>
+        <label><input id="autoStart" type="checkbox" /> 开机自动启动</label>
+      </div>
+
+      <div class="note">订阅与归档数据保存在用户目录，覆盖安装不会清除已有数据。</div>
+    </div>
+
+    <div id="progressBox" class="progress-box">
+      <div class="bar-bg"><div id="barFill" class="bar-fill"></div></div>
+      <div id="progText" class="prog-text">准备安装...</div>
+    </div>
+
+    <div class="footer">
+      <span class="ver">v1.1.0</span>
+      <button id="installBtn" class="btn-primary" onclick="startInstall()">安装</button>
+    </div>
+  </div>
+
+<script>
+  fetch('/api/init').then(r => r.json()).then(d => {
+    document.getElementById('installDir').value = d.default_dir;
+  });
+
+  async function pickDir() {
+    const r = await fetch('/api/pick-dir', { method: 'POST' });
+    const d = await r.json();
+    if (d.path) document.getElementById('installDir').value = d.path;
+  }
+
+  async function startInstall() {
+    const btn = document.getElementById('installBtn');
+    btn.disabled = true;
+    btn.textContent = '正在安装...';
+    document.getElementById('setupForm').style.display = 'none';
+    document.getElementById('progressBox').style.display = 'block';
+    const bar = document.getElementById('barFill');
+    const txt = document.getElementById('progText');
+
+    bar.style.width = '35%';
+    txt.textContent = '正在解压程序文件...';
+
+    const payload = {
+      install_dir: document.getElementById('installDir').value.trim(),
+      desktop_shortcut: document.getElementById('desktopShortcut').checked,
+      start_menu_shortcut: document.getElementById('startMenuShortcut').checked,
+      launch_after: document.getElementById('launchAfter').checked,
+      auto_start: document.getElementById('autoStart').checked,
+    };
+
+    try {
+      const r = await fetch('/api/install', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const res = await r.json();
+      if (!r.ok) throw new Error(res.error || '安装失败');
+      bar.style.width = '100%';
+      txt.textContent = '安装完成。';
+      btn.disabled = false;
+      btn.textContent = '完成并关闭';
+      btn.onclick = () => fetch('/api/close', { method: 'POST' });
+    } catch (e) {
+      txt.textContent = '安装出错：' + e.message;
+      btn.disabled = false;
+      btn.textContent = '重试';
+    }
+  }
+</script>
+</body>
+</html>

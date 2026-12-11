@@ -1,0 +1,29 @@
+# Build outputs & packaging artifacts
+build/
+dist_release/
+installer/payload.zip
+*.syso
+*.rc
+*.exe
+
+# Runtime & user data
+data/
+portable.flag
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.log.*
+
+# Frontend dependencies & build
+frontend/node_modules/
+frontend/dist/
+
+# Precompiled BT engine binaries (distributed via GitHub Releases)
+bin/*.exe
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
